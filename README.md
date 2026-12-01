@@ -17,6 +17,9 @@ Me gusta tomar un problema real, entenderlo con quien lo vive y convertirlo en s
 <a href="https://github.com/ZeroFuann-FS/nexus-tic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-nexus-dark.svg?v=2"><img src="assets/proyecto-nexus-light.svg?v=2" alt="Nexus-TIC" width="49%"></picture></a>
 </p>
 <p>
+<a href="https://github.com/ZeroFuann-FS/systco-ia-interfaz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-systco-dark.svg"><img src="assets/proyecto-systco-light.svg" alt="SystCo IA" width="100%"></picture></a>
+</p>
+<p>
 <a href="https://github.com/ZeroFuann-FS/portafolio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-portafolio-dark.svg?v=2"><img src="assets/proyecto-portafolio-light.svg?v=2" alt="Portafolio ZeroFuann" width="100%"></picture></a>
 </p>
 <p>
