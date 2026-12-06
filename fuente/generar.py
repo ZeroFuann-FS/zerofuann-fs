@@ -137,7 +137,7 @@ def encabezado(c: dict) -> str:
         + f'{texto("camino a Forward Deployed Engineer", x0 + 22, 268, 15, c["ac"], "mono", 500)}</g>'
         + "".join(col)
     )
-    return svg(1200, 300, cuerpo, estilo, "ZeroFuann · Jose Juan Juarez Martinez")
+    return svg(1200, 300, cuerpo, estilo, "ZeroFuann, Jose Juan Juarez Martinez")
 
 
 def titulo_seccion(num: str, t: str, c: dict) -> str:
@@ -171,7 +171,7 @@ def proyecto(num: str, p: dict, c: dict) -> str:
         cuerpo.append(texto(linea, 0, y, 19, c["mu"], "sans", 400))
         y += 28
     y += 14
-    cuerpo.append(texto("  ·  ".join(p["tec"]), 0, y, 14, c["tx"], "mono", 500))
+    cuerpo.append(texto("  /  ".join(p["tec"]), 0, y, 14, c["tx"], "mono", 500))
     enlace = p.get("enlace", "ver repo")
     cuerpo.append(texto(enlace, 0, y + 34, 14, c["ac"], "mono", 600))
     cuerpo.append(flecha(ancho(enlace, "mono", 600, 14) + 10, y + 29, 15, c["ac"]))
@@ -196,7 +196,7 @@ def freelance(num: str, p: dict, c: dict) -> str:
                texto(p["tipo"].upper(), x + ancho(num, "mono", 600, 14) + 14, 46, 12, c["mu"], "mono", 500, esp=1.1),
                texto(p["nombre"], x, 84, 26, c["tx"], "display", 700),
                texto(p["desc"], x, 113, 17, c["mu"], "sans", 400),
-               texto("  ·  ".join(p["tec"]), x, 138, 13, c["tx"], "mono", 500)]
+               texto("  /  ".join(p["tec"]), x, 138, 13, c["tx"], "mono", 500)]
     cuerpo.append(flecha(1168, 84, 24, c["ac"], diagonal=True))
     return svg(W, H, "".join(cuerpo), titulo=p["nombre"])
 
@@ -229,7 +229,7 @@ def ahora(c: dict) -> str:
     cuerpo, x, y = [texto("$", 0, 48, 20, c["ac"], "mono", 600)], 30, 48
     for i, (a, b) in enumerate(partes):
         if i:
-            cuerpo.append(texto("·", x + 14, y, 20, c["mu"], "mono", 500))
+            cuerpo.append(texto("/", x + 14, y, 20, c["mu"], "mono", 500))
             x += 52
         cuerpo.append(texto(a, x, y, 20, c["mu"], "mono", 400))
         x += ancho(a, "mono", 400, 20)
