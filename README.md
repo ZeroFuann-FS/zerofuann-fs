@@ -15,7 +15,7 @@ Me gusta tomar un problema real, entenderlo con quien lo vive y convertirlo en s
 <a href="https://github.com/ZeroFuann-FS/brio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-brio-dark.svg?v=3"><img src="assets/proyecto-brio-light.svg?v=3" alt="Brío: app de salud con comida, gym, hábitos y metas" width="100%"></picture></a>
 <a href="https://github.com/ZeroFuann-FS/nexus-tic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-nexus-dark.svg?v=3"><img src="assets/proyecto-nexus-light.svg?v=3" alt="Nexus-TIC: orientador vocacional con chat y voz" width="100%"></picture></a>
 <a href="https://github.com/ZeroFuann-FS/systco-ia-interfaz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-systco-dark.svg?v=3"><img src="assets/proyecto-systco-light.svg?v=3" alt="SystCo IA: sistema para estacionamientos con lectura de placas" width="100%"></picture></a>
-<a href="https://zerofuann.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-portafolio-dark.svg?v=3"><img src="assets/proyecto-portafolio-light.svg?v=3" alt="Portafolio: zerofuann.vercel.app" width="100%"></picture></a>
+<a href="https://zerofuann.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-portafolio-dark.svg?v=4"><img src="assets/proyecto-portafolio-light.svg?v=4" alt="Portafolio: zerofuann.vercel.app" width="100%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-freelance-dark.svg?v=3"><img src="assets/titulo-freelance-light.svg?v=3" alt="03 Clientes" width="100%"></picture>
 
