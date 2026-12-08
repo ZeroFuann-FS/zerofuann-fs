@@ -266,6 +266,8 @@ PROYECTOS = [
                     "tec": ["React", "TypeScript", "Motion", "Supabase"], "enlace": "zerofuann.vercel.app"}),
 ]
 FREELANCE = [
+    ("alitas", {"tipo": "Freelance", "nombre": "Alitas Lita", "img": "alitas", "desc": "Página de pedidos por WhatsApp y panel con ventas, gastos y promos.",
+                "tec": ["React", "TypeScript", "Supabase"]}),
     ("minea", {"tipo": "Freelance", "nombre": "Minea Company", "img": "minea", "desc": "Tienda de dulces artesanales con pedidos por WhatsApp.",
                "tec": ["React", "TypeScript", "Tailwind"]}),
     ("lupac", {"tipo": "Freelance", "nombre": "Lupac Industrial", "img": "lupac", "desc": "Catálogo de maquinaria industrial optimizado para buscadores.",
