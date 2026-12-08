@@ -19,7 +19,7 @@ Me gusta tomar un problema real, entenderlo con quien lo vive y convertirlo en s
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-freelance-dark.svg?v=6"><img src="assets/titulo-freelance-light.svg?v=6" alt="03 Clientes" width="100%"></picture>
 
-<a href="https://github.com/ZeroFuann-FS/alitas-lita-interfaz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cliente-alitas-dark.svg?v=6"><img src="assets/cliente-alitas-light.svg?v=6" alt="Alitas Lita: página de pedidos y panel" width="100%"></picture></a>
+<a href="https://github.com/ZeroFuann-FS/alitas-lita-interfaz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cliente-alitas-dark.svg?v=7"><img src="assets/cliente-alitas-light.svg?v=7" alt="Alitas Lita: página de pedidos y panel" width="100%"></picture></a>
 <a href="https://github.com/ZeroFuann-FS/minea-company"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cliente-minea-dark.svg?v=6"><img src="assets/cliente-minea-light.svg?v=6" alt="Minea Company" width="100%"></picture></a>
 <a href="https://github.com/ZeroFuann-FS/lupac-industrial"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cliente-lupac-dark.svg?v=6"><img src="assets/cliente-lupac-light.svg?v=6" alt="Lupac Industrial" width="100%"></picture></a>
 <a href="https://github.com/ZeroFuann-FS/fana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cliente-fana-dark.svg?v=6"><img src="assets/cliente-fana-light.svg?v=6" alt="FANA" width="100%"></picture></a>
