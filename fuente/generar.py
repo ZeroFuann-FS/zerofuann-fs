@@ -107,7 +107,7 @@ def encabezado(c: dict) -> str:
     y_punto = y0 + T * 45 / 64
     k = T / 64
     der = 770
-    filas = [("ahora", "residencia en Synesia Labs"), ("construyo", "Brío, app de salud"), ("stack", "React, TypeScript, Supabase"),
+    filas = [("ahora", "abierto a oportunidades"), ("construyo", "Brío, app de salud"), ("stack", "React, TypeScript, Supabase"),
              ("meta", "Forward Deployed Engineer")]
     col = [f'<path d="M{der - 30} 30 V{30 + 52 * len(filas) - 18}" stroke="{c["ln"]}" stroke-width="1.5"/>']
     for i, (a, b) in enumerate(filas):
@@ -225,7 +225,7 @@ def stack(c: dict) -> str:
 
 
 def ahora(c: dict) -> str:
-    partes = [("residencia en ", "Synesia Labs"), ("construyendo ", "Brío"), ("aprendiendo ", "SQL Server, Python y n8n")]
+    partes = [("abierto a ", "oportunidades"), ("construyendo ", "Brío"), ("aprendiendo ", "SQL Server, Python y n8n")]
     cuerpo, x, y = [texto("$", 0, 48, 20, c["ac"], "mono", 600)], 30, 48
     for i, (a, b) in enumerate(partes):
         if i:
@@ -237,7 +237,7 @@ def ahora(c: dict) -> str:
         x += ancho(b, "mono", 600, 20)
     cuerpo.append(f'<rect class="cu" x="{x + 10:.1f}" y="{y - 20}" width="11" height="24" fill="{c["ac"]}"/>')
     estilo = "@keyframes parpadeo{0%,49%{opacity:1}50%,100%{opacity:0}}.cu{animation:parpadeo 1.1s steps(1) infinite}"
-    return svg(1200, 72, "".join(cuerpo), estilo, "Ahora: residencia en Synesia Labs, construyendo Brío, aprendiendo SQL Server, Python y n8n")
+    return svg(1200, 72, "".join(cuerpo), estilo, "Ahora: abierto a oportunidades, construyendo Brío, aprendiendo SQL Server, Python y n8n")
 
 
 def contacto(etq: str, valor: str, nota: str, c: dict, w: int, grande=False) -> str:

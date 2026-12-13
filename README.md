@@ -1,11 +1,11 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/encabezado-dark.svg?v=6"><img src="assets/encabezado-light.svg?v=6" alt="ZeroFuann, Jose Juan Juarez Martinez. Desarrollador full stack enfocado en productos con IA, camino a Forward Deployed Engineer" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/encabezado-dark.svg?v=7"><img src="assets/encabezado-light.svg?v=7" alt="ZeroFuann, Jose Juan Juarez Martinez. Desarrollador full stack enfocado en productos con IA, camino a Forward Deployed Engineer" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-sobre-mi-dark.svg?v=6"><img src="assets/titulo-sobre-mi-light.svg?v=6" alt="01 Sobre mí" width="100%"></picture>
 
 Me gusta tomar un problema real, entenderlo con quien lo vive y convertirlo en software que se usa todos los días: desde la idea y el diseño hasta la base de datos, el despliegue y los usuarios.
 
 - **Formación.** Ingeniería en Tecnologías de la Información y Comunicaciones (2022 a la fecha).
-- **Experiencia.** Software Engineering Resident en **Synesia Labs**, como parte de mi residencia profesional.
+- **Experiencia.** Desarrollador full stack en **Synesia Labs** (ago a dic 2026), como parte de mi residencia profesional.
 - **De punta a punta.** Frontend, backend, base de datos, despliegue y mantenimiento; mi ejemplo más completo es [Brío](https://github.com/ZeroFuann-FS/brio).
 - **Trato con clientes.** Sitios freelance para empresas reales desde 2024 (mi primer cliente, Grupo MANBAL, me buscó ese año y entregué su sitio en 2025): escuchar el problema y entregar algo que funcione.
 - **Visión de negocio.** Certificado como **Pega Business Architect**: entiendo el software desde el negocio, no solo desde el código.
@@ -37,7 +37,7 @@ Uso **Claude** y **Claude Code** como herramientas diarias de desarrollo. Yo def
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-ahora-dark.svg?v=6"><img src="assets/titulo-ahora-light.svg?v=6" alt="06 Ahora mismo" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ahora-dark.svg?v=6"><img src="assets/ahora-light.svg?v=6" alt="Ahora: residencia en Synesia Labs, construyendo Brío, aprendiendo SQL Server, Python y n8n" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ahora-dark.svg?v=7"><img src="assets/ahora-light.svg?v=7" alt="Ahora: abierto a oportunidades, construyendo Brío, aprendiendo SQL Server, Python y n8n" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-contacto-dark.svg?v=6"><img src="assets/titulo-contacto-light.svg?v=6" alt="07 Contacto" width="100%"></picture>
 
