@@ -1,56 +1,35 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/encabezado-dark.svg?v=9"><img src="assets/encabezado-light.svg?v=9" alt="ZeroFuann. Escucho el problema, lo construyo con IA y lo llevo a producción" width="100%"></picture>
+<a href="https://zerofuann.vercel.app"><img src="assets/encabezado.svg?v=10" alt="ZeroFuann. Jose Juan Juarez Martinez, desarrollador full stack, abierto a oportunidades. Escucho el problema, lo construyo con IA y lo llevo a producción" width="100%"></a>
 
-Soy **Jose Juan Juarez Martinez**, desarrollador full stack. Hago aplicaciones web completas, desde la idea y el diseño hasta la base de datos y publicarlas. **Estoy abierto a oportunidades.**
+<p><a href="https://zerofuann.vercel.app"><img src="assets/acceso-portafolio.svg?v=10" alt="Portafolio" width="25%"></a><a href="https://zerofuann.vercel.app/cv/CV-Jose-Juan-Juarez-Martinez.pdf"><img src="assets/acceso-cv.svg?v=10" alt="CV en PDF" width="25%"></a><a href="https://www.linkedin.com/in/josejuanjuarezmartinez"><img src="assets/acceso-linkedin.svg?v=10" alt="LinkedIn" width="25%"></a><a href="mailto:josejuanjuarezmartinez28@gmail.com"><img src="assets/acceso-correo.svg?v=10" alt="Correo: josejuanjuarezmartinez28@gmail.com" width="25%"></a></p>
 
-<p><a href="https://zerofuann.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/acceso-portafolio-dark.svg?v=9"><img src="assets/acceso-portafolio-light.svg?v=9" alt="Portafolio" width="25%"></picture></a><a href="https://zerofuann.vercel.app/cv/CV-Jose-Juan-Juarez-Martinez.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/acceso-cv-dark.svg?v=9"><img src="assets/acceso-cv-light.svg?v=9" alt="CV en PDF" width="25%"></picture></a><a href="https://www.linkedin.com/in/josejuanjuarezmartinez"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/acceso-linkedin-dark.svg?v=9"><img src="assets/acceso-linkedin-light.svg?v=9" alt="LinkedIn" width="25%"></picture></a><a href="mailto:josejuanjuarezmartinez28@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/acceso-correo-dark.svg?v=9"><img src="assets/acceso-correo-light.svg?v=9" alt="Correo: josejuanjuarezmartinez28@gmail.com" width="25%"></picture></a></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-sobre-mi-dark.svg?v=10"><img src="assets/titulo-sobre-mi-light.svg?v=10" alt="Sobre mí" width="100%"></picture>
 
-## Sobre mí
+<a href="https://zerofuann.vercel.app"><img src="assets/sobre-mi.svg?v=10" alt="Me gusta tomar un problema real, entenderlo con quien lo vive y convertirlo en software que se usa todos los días. 2022: Ingeniería en TICs. 2024: mi primer cliente, Grupo MANBAL. 2025: entrego su sitio. Agosto a diciembre de 2026: full stack en Synesia Labs, mi residencia. Hoy: abierto a oportunidades. 5 negocios como clientes freelance y Pega Business Architect certificado" width="100%"></a>
 
-- **Experiencia:** desarrollador full stack en **Synesia Labs** (ago a dic 2026), como parte de mi residencia profesional.
-- **Clientes:** sitios y sistemas freelance para 5 negocios. El primero me buscó en 2024.
-- **Formación:** Ingeniería en Tecnologías de la Información y Comunicaciones (2022 a la fecha).
-- **Negocio:** certificado como **Pega Business Architect**, para entender el problema de la empresa antes de programar.
-- **Fuera del código:** gym y finanzas personales.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-proyectos-dark.svg?v=10"><img src="assets/titulo-proyectos-light.svg?v=10" alt="Proyectos" width="100%"></picture>
 
-## Proyectos
+<p><a href="https://github.com/ZeroFuann-FS/brio"><img src="assets/proyecto-brio.svg?v=10" alt="Brío: comida, gym, hábitos y metas en una sola app. React, TypeScript y Supabase" width="100%"></a></p>
 
-| Proyecto | Qué resuelve | Con | Ver |
-|---|---|---|---|
-| **[Brío](https://github.com/ZeroFuann-FS/brio)** | Llevar comida, gym, hábitos y metas en una sola app. Funciona sin internet y la uso todos los días. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-react-typescript-supabase-dark.svg?v=9"><img src="assets/iconos-react-typescript-supabase-light.svg?v=9" alt="React, TypeScript, Supabase" height="20"></picture> | [demo](https://mi-brio.vercel.app) |
-| **[Conciliador](https://github.com/ZeroFuann-FS/conciliador-importaciones)** | Compara los papeles de una importación y avisa en Excel qué no cuadra. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-python-pandas-sqlserver-n8n-dark.svg?v=9"><img src="assets/iconos-python-pandas-sqlserver-n8n-light.svg?v=9" alt="Python, pandas, SQL Server, n8n" height="20"></picture> | [repo](https://github.com/ZeroFuann-FS/conciliador-importaciones) |
-| **[SystCo IA](https://github.com/ZeroFuann-FS/systco-ia-interfaz)** | Cobro en estacionamientos pequeños: la cámara lee la placa y el cliente recibe un ticket QR. Mi tesis, en equipo. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-vuedotjs-vite-laravel-dark.svg?v=9"><img src="assets/iconos-vuedotjs-vite-laravel-light.svg?v=9" alt="Vue, Vite, Laravel" height="20"></picture> | [repo](https://github.com/ZeroFuann-FS/systco-ia-interfaz) |
-| **[Nexus-TIC](https://github.com/ZeroFuann-FS/nexus-tic)** | Ayuda a estudiantes a elegir empresa para su residencia, con chat y voz. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-react-typescript-dark.svg?v=9"><img src="assets/iconos-react-typescript-light.svg?v=9" alt="React, TypeScript" height="20"></picture> | [demo](https://nexus-tic.vercel.app) |
+<p><a href="https://github.com/ZeroFuann-FS/conciliador-importaciones"><img src="assets/proyecto-conciliador.svg?v=10" alt="Conciliador: compara los papeles de una importación y avisa qué no cuadra. Python, pandas, SQL Server y n8n" width="100%"></a></p>
 
-## Clientes
+<p><a href="https://github.com/ZeroFuann-FS/systco-ia-interfaz"><img src="assets/proyecto-systco.svg?v=10" alt="SystCo IA: cobro automático para estacionamientos pequeños. Vue, Vite y Laravel" width="100%"></a></p>
 
-| Cliente | Qué le hice | Con | Ver |
-|---|---|---|---|
-| **[Alitas Lita](https://github.com/ZeroFuann-FS/alitas-lita-interfaz)** | Página de pedidos por WhatsApp y panel con ventas, gastos y promos. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-react-typescript-supabase-dark.svg?v=9"><img src="assets/iconos-react-typescript-supabase-light.svg?v=9" alt="React, TypeScript, Supabase" height="20"></picture> | [demo](https://alitas-lita.pages.dev) |
-| **[Lupac Industrial](https://github.com/ZeroFuann-FS/lupac-industrial)** | Catálogo de maquinaria, optimizado para buscadores. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-react-vite-tailwindcss-dark.svg?v=9"><img src="assets/iconos-react-vite-tailwindcss-light.svg?v=9" alt="React, Vite, Tailwind" height="20"></picture> | [demo](https://lu-pac.com) |
-| **[Minea Company](https://github.com/ZeroFuann-FS/minea-company)** | Tienda de dulces artesanales con pedidos por WhatsApp. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-react-typescript-tailwindcss-dark.svg?v=9"><img src="assets/iconos-react-typescript-tailwindcss-light.svg?v=9" alt="React, TypeScript, Tailwind" height="20"></picture> | [demo](https://minea05-company.vercel.app) |
-| **[FANA](https://github.com/ZeroFuann-FS/fana)** | Sitio de ingeniería vial: carreteras y drenajes. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-html5-css-javascript-dark.svg?v=9"><img src="assets/iconos-html5-css-javascript-light.svg?v=9" alt="HTML, CSS, JavaScript" height="20"></picture> | [demo](https://zerofuann-fs.github.io/fana/) |
-| **[Grupo MANBAL](https://github.com/ZeroFuann-FS/manbal)** | Despacho topográfico con cotizador en línea. Mi primer cliente. | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iconos-html5-css-javascript-dark.svg?v=9"><img src="assets/iconos-html5-css-javascript-light.svg?v=9" alt="HTML, CSS, JavaScript" height="20"></picture> | [demo](https://zerofuann-fs.github.io/manbal/) |
+<p><a href="https://github.com/ZeroFuann-FS/nexus-tic"><img src="assets/proyecto-nexus.svg?v=10" alt="Nexus-TIC: ayuda a encontrar empresa para la residencia. React y TypeScript" width="100%"></a></p>
 
-<sub>Minea, FANA y MANBAL ya cerraron como negocios. Sus sitios siguen en línea como muestra de mi trabajo.</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-clientes-dark.svg?v=10"><img src="assets/titulo-clientes-light.svg?v=10" alt="Clientes" width="100%"></picture>
 
-## Stack
+<p><a href="https://github.com/ZeroFuann-FS/alitas-lita-interfaz"><img src="assets/cliente-alitas.svg?v=10" alt="Alitas Lita: pedidos por WhatsApp y panel de ventas" width="50%"></a><a href="https://github.com/ZeroFuann-FS/lupac-industrial"><img src="assets/cliente-lupac.svg?v=10" alt="Lupac Industrial: catálogo de maquinaria" width="50%"></a></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=9"><img src="assets/stack-light.svg?v=9" alt="Lo que más uso: React, TypeScript, Tailwind, Supabase, Vercel y Claude Code. También uso: Vue, Vite, Node.js, PostgreSQL, Laravel, Git y GitHub. Aprendiendo: Python, pandas, SQL Server y n8n" width="100%"></picture>
+<p><a href="https://github.com/ZeroFuann-FS/minea-company"><img src="assets/cliente-minea.svg?v=10" alt="Minea Company: tienda de dulces artesanales" width="33.33%"></a><a href="https://github.com/ZeroFuann-FS/fana"><img src="assets/cliente-fana.svg?v=10" alt="FANA: ingeniería vial" width="33.33%"></a><a href="https://github.com/ZeroFuann-FS/manbal"><img src="assets/cliente-manbal.svg?v=10" alt="Grupo MANBAL: topografía con cotizador" width="33.33%"></a></p>
 
-## Cómo trabajo
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-trabajo-dark.svg?v=10"><img src="assets/titulo-trabajo-light.svg?v=10" alt="Cómo trabajo" width="100%"></picture>
 
-1. **Escucho** a quien vive el problema, antes de escribir código.
-2. **Defino** la arquitectura y las decisiones. Uso Claude y Claude Code para construir más rápido.
-3. **Reviso** todo lo que se sube.
-4. **Publico** y le doy mantenimiento.
+<a href="https://zerofuann.vercel.app"><img src="assets/trabajo.svg?v=10" alt="Escucho a quien vive el problema, defino la arquitectura, construyo con Claude Code, reviso todo lo que se sube, publico y vuelvo a escuchar" width="100%"></a>
 
-## Repos que puedes usar
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-stack-dark.svg?v=10"><img src="assets/titulo-stack-light.svg?v=10" alt="Stack" width="100%"></picture>
 
-- **[Portafolio en React](https://github.com/ZeroFuann-FS/plantilla-portafolio-react)**: plantilla gratis, en español e inglés, con modo claro y oscuro. [Ver demo](https://cv-portafolio-zero-fuann.vercel.app)
-- **[Portafolio en HTML](https://github.com/ZeroFuann-FS/plantilla-portafolio-html)**: plantilla gratis sin frameworks, con tus datos en un solo archivo. [Ver demo](https://cv-portafolio-five.vercel.app)
-- **[Mi terminal](https://github.com/ZeroFuann-FS/dotfiles)**: kitty, starship y scripts propios en Python para Fedora.
-- **[Mi escritorio](https://github.com/ZeroFuann-FS/escritorio-kde)**: widgets, fondo y cursor propios para KDE Plasma 6.
+<a href="https://zerofuann.vercel.app"><img src="assets/stack.svg?v=10" alt="React, TypeScript, Tailwind, Vue, Vite, Supabase, Node.js, Laravel, PostgreSQL, Claude Code, Git, GitHub y Vercel. Aprendiendo Python, pandas, SQL Server y n8n" width="100%"></a>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/titulo-recursos-dark.svg?v=10"><img src="assets/titulo-recursos-light.svg?v=10" alt="Repos que puedes usar" width="100%"></picture>
 
-¿Tienes un proyecto o una vacante? Escríbeme a **josejuanjuarezmartinez28@gmail.com**
+<p><a href="https://github.com/ZeroFuann-FS/plantilla-portafolio-react"><img src="assets/recurso-react.svg?v=10" alt="Plantilla gratis de portafolio en React" width="25%"></a><a href="https://github.com/ZeroFuann-FS/plantilla-portafolio-html"><img src="assets/recurso-html.svg?v=10" alt="Plantilla gratis de portafolio en HTML" width="25%"></a><a href="https://github.com/ZeroFuann-FS/dotfiles"><img src="assets/recurso-terminal.svg?v=10" alt="Mi terminal: kitty y scripts en Python" width="25%"></a><a href="https://github.com/ZeroFuann-FS/escritorio-kde"><img src="assets/recurso-escritorio.svg?v=10" alt="Mi escritorio KDE Plasma" width="25%"></a></p>
