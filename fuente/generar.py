@@ -152,7 +152,7 @@ def encabezado() -> str:
             f"@keyframes pu{{from{{transform:translateX({ini - fin:.1f}px)}}to{{transform:none}}}}@keyframes en{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}"
             ".cubo{animation:cae 1s cubic-bezier(.3,.7,.4,1) both}.le{animation:le .45s cubic-bezier(.2,.8,.2,1) both}.pu{animation:pu .55s cubic-bezier(.6,0,.2,1) 1s both}.en{animation:en .6s ease-out both}")
     datos = "".join(f'<g class="en" style="animation-delay:{1.9 + i * .15:.2f}s">{texto(a, 936, 74 + i * 66, 16, GRIS, "mono")}{texto(b, 936, 100 + i * 66, 20.5, BLANCO, "media")}</g>'
-                    for i, (a, b) in enumerate([("ahora", "abierto a oportunidades"), ("desde", "Veracruz, México"), ("he hecho", "sitios para 5 negocios")]))
+                    for i, (a, b) in enumerate([("ahora", "abierto a oportunidades"), ("hago", "apps web completas"), ("me enfoco en", "productos con IA")]))
     return svg(1200, 306, f'<g class="cubo"><rect x="{x0}" y="{y0}" width="{T}" height="{T}" rx="{15 * k:.1f}" fill="#0b0a10"/>'
                f'<path transform="translate({x0} {y0}) scale({k:.4f})" d="{Z_LOGO}" fill="#f1eff8"/></g>' + "".join(letras)
                # lo que cae sobre el cuadro va siempre claro, para que se lea también en modo claro
@@ -195,7 +195,7 @@ def sobre_mi() -> str:
     """Tres columnas cortas con su ícono."""
     cols = [("estudio", "Estudio *Ingeniería *en *TICs en el Tecnológico de Misantla y terminé mi *residencia *full *stack en Synesia Labs."),
             ("clientes", "Desde 2024 hago sitios para *negocios *reales. Me siento con el cliente, entiendo cómo trabaja y entrego *algo *que *su *gente *usa."),
-            ("codigo", "Uso *Claude *Code todos los días para ir más rápido, pero *las *decisiones *las *tomo *yo. Fuera del código: gym y finanzas personales.")]
+            ("codigo", "Trabajo con *herramientas *de *IA todos los días para ir más rápido, pero *las *decisiones *las *tomo *yo. Fuera del código: gym y finanzas personales.")]
     out, fin = [], 0
     for i, (n, t) in enumerate(cols):
         x = i * 420
