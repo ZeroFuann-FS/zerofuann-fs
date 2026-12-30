@@ -5,7 +5,6 @@ Uso:  python fuente/generar.py        (necesita fonttools y brotli: pip install 
 El texto se convierte en trazos con las fuentes del portafolio (Unbounded, Instrument Sans y JetBrains Mono,
 licencia OFL), así se ve igual en cualquier navegador. Salida: assets/*.svg
 """
-import base64
 import html
 import re
 from functools import lru_cache
@@ -58,29 +57,6 @@ def texto(s: str, x: float, y: float, tam: float, color: str, nombre="sans", pes
     return f'<path{cl} fill="{color}" d="{d}"/>' if d else ""
 
 
-def envolver(s: str, max_w: float, nombre: str, peso: int, tam: float) -> list[str]:
-    lineas, actual = [], ""
-    for p in s.split():
-        prueba = f"{actual} {p}".strip()
-        if ancho(prueba, nombre, peso, tam) > max_w and actual:
-            lineas.append(actual)
-            actual = p
-        else:
-            actual = prueba
-    return lineas + ([actual] if actual else [])
-
-
-def flecha(x: float, y: float, tam: float, color: str, diagonal=False) -> str:
-    """Flecha → (o ↗) dibujada con líneas; (x, y) = inicio sobre la línea base media."""
-    if diagonal:
-        a = tam * 0.62
-        return (f'<path d="M{x:.1f} {y:.1f} l{a:.1f} {-a:.1f} M{x + a * .25:.1f} {y - a:.1f} h{a * .75:.1f} v{a * .75:.1f}" '
-                f'fill="none" stroke="{color}" stroke-width="{tam * .09:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
-    a = tam * 0.7
-    return (f'<path d="M{x:.1f} {y:.1f} h{a:.1f} M{x + a * .62:.1f} {y - a * .36:.1f} l{a * .38:.1f} {a * .36:.1f} l{-a * .38:.1f} {a * .36:.1f}" '
-            f'fill="none" stroke="{color}" stroke-width="{tam * .09:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
-
-
 def svg(w: int, h: int, cuerpo: str, estilo: str = "", titulo: str = "") -> str:
     st = f"<style>{estilo}</style>" if estilo else ""
     tt = f"<title>{html.escape(titulo)}</title>" if titulo else ""
@@ -93,18 +69,6 @@ def guardar(nombre: str, contenido: str) -> None:
 
 # ---------- piezas ----------
 Z_PATH = "M15 15h24.5a5.5 5.5 0 0 1 4.4 8.8L27.5 41H44v8H15v-5.5L32.7 23H15z"  # la Z del logo (cuadro de 64)
-
-
-def imagen(nombre: str) -> str:
-    f = AQUI / "capturas" / f"{nombre}.jpg"
-    return "data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode()
-
-
-def marco(nombre: str, x: float, y: float, w: float, h: float, c: dict, r=10, ident="i") -> str:
-    """Captura recortada a su marco, con una línea fina alrededor."""
-    return (f'<clipPath id="{ident}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/></clipPath>'
-            f'<image href="{imagen(nombre)}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMin slice" clip-path="url(#{ident})"/>'
-            f'<rect x="{x + .75}" y="{y + .75}" width="{w - 1.5}" height="{h - 1.5}" rx="{r}" fill="none" stroke="{c["ln"]}" stroke-width="1.5"/>')
 
 
 # Dibujos propios para lo que no tiene logo libre (cuadro de 24, solo línea)
@@ -125,97 +89,50 @@ def icono(nombre: str, x: float, y: float, tam: float, color: str) -> str:
     return f'<path {k} d="{d}" fill="{color}"/>'
 
 
-def encabezado() -> str:
-    """Panel oscuro en los dos temas: muro de capturas, logo animado y la frase."""
-    c, W, H = TEMAS["dark"], 1200, 500
-    T, x0, y0 = 104, 56, 92
-    tam, base = T * 0.62, y0 + T * 0.786
+def encabezado(c: dict) -> str:
+    """Logo animado y la frase, sin fondo para que se integre a GitHub."""
+    T, x0, y0 = 92, 0, 20
+    k, r, tam, base = T / 64, T * 4.5 / 64, T * 0.62, y0 + T * 0.786
+    x0 -= 15 * k
     letras, cx = [], x0 + T * 0.74
     for i, l in enumerate("eroFuann"):
         letras.append(f'<g class="le" style="animation-delay:{1.0 + i * .055:.3f}s">{texto(l, cx, base, tam, c["tx"], "display", 800)}</g>')
         cx += ancho(l, "display", 800, tam) - tam * .04
-    k, r = T / 64, T * 4.5 / 64
     ini, fin = x0 + T * 51.5 / 64, cx + r + 4
     estilo = (
-        "@keyframes cae{0%{transform:translateY(-230px);opacity:0}45%{transform:translateY(0);opacity:1}62%{transform:translateY(-26px)}"
-        "78%{transform:translateY(0)}88%{transform:translateY(-7px)}100%{transform:translateY(0)}}"
+        "@keyframes cae{0%{transform:translateY(-230px);opacity:0}45%{transform:translateY(0);opacity:1}62%{transform:translateY(-20px)}"
+        "78%{transform:translateY(0)}88%{transform:translateY(-6px)}100%{transform:translateY(0)}}"
         "@keyframes letra{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}"
         f"@keyframes punto{{from{{transform:translateX(0)}}to{{transform:translateX({fin - ini:.1f}px)}}}}"
         "@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}"
-        "@keyframes muro{from{transform:translate(0,0)}to{transform:translate(-70px,-36px)}}"
-        "@keyframes late{0%,100%{opacity:1}50%{opacity:.3}}"
-        ".mu{animation:muro 24s ease-in-out infinite alternate}"
         ".cubo{animation:cae 1s cubic-bezier(.3,.7,.4,1) both}"
         ".le{opacity:0;animation:letra .45s cubic-bezier(.2,.8,.2,1) both}"
         ".pu{animation:punto .55s cubic-bezier(.6,0,.2,1) 1s both}"
-        ".fi{opacity:0;animation:sube .6s ease-out both}.la{animation:late 2s ease-in-out infinite}"
-        "@media (prefers-reduced-motion:reduce){.mu,.cubo,.le,.pu,.fi,.la{animation:none;opacity:1}"
+        ".fi{opacity:0;animation:sube .6s ease-out both}"
+        "@media (prefers-reduced-motion:reduce){.cubo,.le,.pu,.fi{animation:none;opacity:1}"
         f".pu{{transform:translateX({fin - ini:.1f}px)}}}}"
     )
+    a, b = "Escucho el problema, lo construyo con IA", " y lo llevo a producción."
     cuerpo = (
-        '<defs><linearGradient id="g"><stop offset="0" stop-color="#0b0a10"/><stop offset=".4" stop-color="#0b0a10" stop-opacity=".94"/>'
-        '<stop offset=".72" stop-color="#0b0a10" stop-opacity=".5"/><stop offset="1" stop-color="#0b0a10" stop-opacity=".22"/></linearGradient>'
-        f'<clipPath id="p"><rect width="{W}" height="{H}" rx="14"/></clipPath></defs><g clip-path="url(#p)">'
-        f'<rect width="{W}" height="{H}" fill="#0b0a10"/><image class="mu" href="{imagen("muro")}" width="1280" height="584"/>'
-        f'<rect width="{W}" height="{H}" fill="url(#g)"/></g>'
-        f'<g class="cubo"><path transform="translate({x0 - 15 * k:.1f} {y0}) scale({k:.4f})" d="{Z_PATH}" fill="{c["z"]}"/></g>'
-        + f'<g transform="translate({-15 * k:.1f} 0)">' + "".join(letras)
-        + f'<circle class="pu" cx="{ini:.1f}" cy="{y0 + T * 45 / 64:.1f}" r="{r:.1f}" fill="{c["ac"]}"/></g>'
-        + f'<g class="fi" style="animation-delay:1.6s">{texto("Escucho el problema, lo construyo con IA", x0, 272, 39, c["tx"], "serif", 400)}</g>'
-        + f'<g class="fi" style="animation-delay:1.8s">{texto("y lo llevo a producción.", x0, 322, 39, c["ac"], "serif", 400)}</g>'
-        + f'<g class="fi" style="animation-delay:2s">{texto("Jose Juan Juarez Martinez", x0, 402, 23, c["tx"], "sans", 600)}'
-        + f'{texto("Desarrollador full stack", x0 + ancho("Jose Juan Juarez Martinez", "sans", 600, 23) + 22, 402, 23, "#b4b0c4")}'
-        + f'<circle class="la" cx="{x0 + 6}" cy="434" r="5.5" fill="{c["ac"]}"/>{texto("abierto a oportunidades", x0 + 24, 440, 18, c["ac2"], "mono", 500)}</g>'
+        f'<g class="cubo"><path transform="translate({x0:.1f} {y0}) scale({k:.4f})" d="{Z_PATH}" fill="{c["tx"]}"/></g>' + "".join(letras)
+        + f'<circle class="pu" cx="{ini:.1f}" cy="{y0 + T * 45 / 64:.1f}" r="{r:.1f}" fill="{c["ac"]}"/>'
+        + f'<g class="fi" style="animation-delay:1.6s">{texto(a, 0, 158, 34, c["tx"], "serif", 400)}'
+        + f'{texto(b, ancho(a, "serif", 400, 34), 158, 34, c["ac"], "serif", 400)}</g>'
     )
-    return svg(W, H, cuerpo, estilo, "ZeroFuann, Jose Juan Juarez Martinez")
+    return svg(1200, 186, cuerpo, estilo, "ZeroFuann")
 
 
-def titulo_seccion(t: str, c: dict) -> str:
-    x = ancho(t, "display", 700, 30) + 26
-    return svg(1200, 84, texto(t, 0, 56, 30, c["tx"], "display", 700)
-               + f'<path d="M{x:.0f} 46.5 H1180" stroke="{c["ln"]}" stroke-width="1.5"/><circle cx="1190" cy="46.5" r="5.5" fill="{c["ac"]}"/>', titulo=t)
+def columna(i: int, n: int, w: int, h: int, cuerpo: str, titulo: str) -> str:
+    """Pieza i de n en un renglón: reparte el espacio para que las orillas queden al ras."""
+    total = 1200 / n
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{total:.0f}" height="{h}" viewBox="{-i * (total - w) / (n - 1):.1f} 0 {total:.0f} {h}" role="img">'
+            f"<title>{html.escape(titulo)}</title>{cuerpo}</svg>")
 
 
 def acceso(i: int, clave: str, t: str, nota: str, c: dict) -> str:
     """Un botón de enlace: ícono, nombre y para qué sirve."""
     return columna(i, 4, 282, 88, icono(clave, 4, 24, 40, c["ac"]) + texto(t, 62, 43, 23, c["tx"], "sans", 600)
                + texto(nota, 62, 68, 16.5, c["mu"]) + f'<path d="M0 87 H282" stroke="{c["ln"]}" stroke-width="1.5"/>', t)
-
-
-def destacado(c: dict) -> str:
-    cuerpo = [texto("Brío", 0, 96, 66, c["tx"], "display", 800)]
-    y = 146
-    for l in envolver("Comida, gym, hábitos y metas en una sola app. Funciona sin internet y la uso todos los días.", 370, "sans", 400, 23):
-        cuerpo.append(texto(l, 0, y, 23, c["mu"])); y += 33
-    x = 0
-    for n in ("react", "typescript", "supabase"):
-        cuerpo.append(icono(n, x, y + 10, 30, c["tx"])); x += 50
-    cuerpo += [texto("ver el código", 0, y + 92, 18, c["ac"], "mono", 600), flecha(ancho("ver el código", "mono", 600, 18) + 12, y + 86, 19, c["ac"]),
-               marco("brio-laptop", 420, 14, 690, 431, c, 12, "a"), marco("brio-celular", 984, 60, 214, 420, c, 22, "b")]
-    return svg(1200, 494, "".join(cuerpo), titulo="Brío")
-
-
-def columna(i: int, n: int, w: int, h: int, cuerpo: str, titulo: str) -> str:
-    """Tarjeta i de n en un renglón: reparte el espacio para que las orillas queden al ras."""
-    total = 1200 / n
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{total:.0f}" height="{h}" viewBox="{-i * (total - w) / (n - 1):.1f} 0 {total:.0f} {h}" role="img">'
-            f"<title>{html.escape(titulo)}</title>{cuerpo}</svg>")
-
-
-def proyecto(i: int, p: dict, c: dict) -> str:
-    cuerpo = [marco(p["img"], 0, 10, 582, 276, c), texto(p["nombre"], 0, 340, 31, c["tx"], "display", 700),
-              flecha(560, 342, 28, c["ac"], diagonal=True)]
-    y = 378
-    for l in envolver(p["desc"], 575, "sans", 400, 21):
-        cuerpo.append(texto(l, 0, y, 21, c["mu"])); y += 29
-    for j, n in enumerate(p["tec"]):
-        cuerpo.append(icono(n, j * 44, 430, 27, c["tx"]))
-    return columna(i, 2, 582, 492, "".join(cuerpo), p["nombre"])
-
-
-def cliente(i: int, p: dict, c: dict) -> str:
-    return columna(i, 4, 282, 226, marco(p["img"], 0, 8, 282, 138, c, 8) + texto(p["nombre"], 0, 182, 20, c["tx"], "display", 700)
-               + texto(p["desc"], 0, 209, 17.5, c["mu"]), p["nombre"])
 
 
 def stack(c: dict) -> str:
@@ -237,38 +154,27 @@ def stack(c: dict) -> str:
 
 ACCESOS = [("portafolio", "Portafolio", "todo mi trabajo"), ("cv", "CV", "PDF, 1 página"),
            ("linkedin", "LinkedIn", "conectemos"), ("correo", "Correo", "escríbeme")]
-PROYECTOS = [
-    ("conciliador", {"nombre": "Conciliador", "img": "conciliador", "tec": ["python", "pandas", "sqlserver", "n8n"],
-                     "desc": "Compara los papeles de una importación y avisa en Excel qué no cuadra."}),
-    ("systco", {"nombre": "SystCo IA", "img": "systco", "tec": ["vuedotjs", "vite", "laravel"],
-                "desc": "Estacionamientos: la cámara lee la placa y el cobro se calcula solo."}),
-    ("nexus", {"nombre": "Nexus-TIC", "img": "nexus", "tec": ["react", "typescript"],
-               "desc": "Ayuda a elegir empresa para la residencia, con chat y voz."}),
-    ("alitas", {"nombre": "Alitas Lita", "img": "alitas", "tec": ["react", "typescript", "supabase"],
-                "desc": "Página de pedidos por WhatsApp y panel de ventas."}),
+# Tiras de íconos de las tablas del README (una imagen por fila, para que no se partan)
+TIRAS = [
+    ["react", "typescript", "supabase"],
+    ["python", "pandas", "sqlserver", "n8n"],
+    ["vuedotjs", "vite", "laravel"],
+    ["react", "typescript"],
+    ["react", "vite", "tailwindcss"],
+    ["react", "typescript", "tailwindcss"],
+    ["html5", "css", "javascript"],
 ]
-CLIENTES = [
-    ("lupac", {"nombre": "Lupac", "img": "lupac", "desc": "Maquinaria industrial"}),
-    ("minea", {"nombre": "Minea", "img": "minea", "desc": "Dulces artesanales"}),
-    ("fana", {"nombre": "FANA", "img": "fana", "desc": "Ingeniería vial"}),
-    ("manbal", {"nombre": "MANBAL", "img": "manbal", "desc": "Topografía y cotizador"}),
-]
-SECCIONES = [("proyectos", "Proyectos"), ("clientes", "Más clientes"), ("stack", "Stack"), ("recursos", "Llévate algo")]
 
 
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
-    guardar("encabezado.svg", encabezado())
     for tema, c in TEMAS.items():
-        for clave, t in SECCIONES:
-            guardar(f"titulo-{clave}-{tema}.svg", titulo_seccion(t, c))
+        guardar(f"encabezado-{tema}.svg", encabezado(c))
         for i, a in enumerate(ACCESOS):
             guardar(f"acceso-{a[0]}-{tema}.svg", acceso(i, *a, c))
-        guardar(f"proyecto-brio-{tema}.svg", destacado(c))
-        for i, (clave, p) in enumerate(PROYECTOS):
-            guardar(f"proyecto-{clave}-{tema}.svg", proyecto(i % 2, p, c))
-        for i, (clave, p) in enumerate(CLIENTES):
-            guardar(f"cliente-{clave}-{tema}.svg", cliente(i, p, c))
+        for tira in TIRAS:
+            cuerpo = "".join(icono(n, i * 34, 0, 24, c["tx"]) for i, n in enumerate(tira))
+            guardar(f"iconos-{'-'.join(tira)}-{tema}.svg", svg(len(tira) * 34 - 10, 24, cuerpo, titulo=", ".join(tira)))
         guardar(f"stack-{tema}.svg", stack(c))
     print("listo:", len(list(ASSETS.glob("*.svg"))), "SVG en", ASSETS)
 
