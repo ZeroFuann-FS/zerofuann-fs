@@ -26,7 +26,8 @@ CLARO = {PLATA: "#4a4a52", LINEA: "#d8d8dc", GRIS: "#63636b", BLANCO: "#0a0a0b",
 
 # ---------- letra ----------
 LETRAS = {"pesada": ("archivo", {"wght": 800, "wdth": 118}), "media": ("archivo", {"wght": 650, "wdth": 104}),
-          "normal": ("archivo", {"wght": 400, "wdth": 100}), "mono": ("jetbrains-mono", {"wght": 500})}
+          "normal": ("archivo", {"wght": 400, "wdth": 100}), "mono": ("jetbrains-mono", {"wght": 500}),
+          "logo": ("unbounded", {"wght": 800})}
 
 
 @lru_cache(None)
@@ -114,32 +115,6 @@ def flecha(x: float, y: float, a=17.0) -> str:
 
 
 # ---------- secciones ----------
-def encabezado() -> str:
-    """Solo el nombre a todo lo ancho: las letras suben una por una y el punto morado cae al final."""
-    tam = 100 * 1156 / ancho("ZeroFuann", 100, "pesada")
-    base, x, out = 34 + tam * .7, -5.0, []
-    for i, l in enumerate("ZeroFuann"):
-        out.append(f'<g class="le" style="animation-delay:{i * .06:.2f}s">{texto(l, x, base, tam, BLANCO, "pesada")}</g>')
-        x += ancho(l, tam, "pesada")
-    y = base + 74
-    f1, f2 = "Escucho el problema, lo construyo con IA", "y lo llevo a producción."
-    est = ("@keyframes le{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}.le{animation:le .6s cubic-bezier(.2,.8,.2,1) both}"
-           "@keyframes cae{0%{transform:translateY(-240px)}55%{transform:none}72%{transform:translateY(-22px)}86%{transform:none}94%{transform:translateY(-6px)}100%{transform:none}}"
-           ".cae{animation:cae .9s cubic-bezier(.4,0,.6,1) .7s both}@keyframes en{from{opacity:0}to{opacity:1}}.en{animation:en .7s ease-out 1.2s both}")
-    return svg(1200, round(y + 74), "".join(out) + f'<circle class="cae" cx="{x + 17:.1f}" cy="{base - 14:.1f}" r="14" fill="{MORADO}"/><g class="en">'
-               + texto(f1, 0, y, 31, BLANCO, "media") + texto(f2, ancho(f1 + " ", 31, "media"), y, 31, GRIS, "media")
-               + texto("Jose Juan Juarez Martinez, desarrollador full stack", 0, y + 42, 23, GRIS) + "</g>", est, "ZeroFuann")
-
-
-def titulo(t: str) -> str:
-    fin = ancho(t, 32, "pesada") + 26
-    return svg(1200, 76, texto(t, 0, 50, 32, BLANCO, "pesada") + raya(39, fin, 1180) + f'<circle cx="1193" cy="39" r="6" fill="{MORADO}"/>', titulo=t)
-
-
-def acceso(i: int, clave: str, t: str, nota: str) -> str:
-    return en_fila(i, 4, 92, 282, raya(1, 0, 282) + raya(91, 0, 282) + icono(clave, 2, 27, 38) + texto(t, 58, 43, 23, BLANCO, "media") + texto(nota, 58, 69, 18, GRIS), t)
-
-
 def esfera(cx: float, cy: float, R: float) -> tuple[str, str]:
     """Alix en chiquito: anillos que respiran y su punto morado dando la vuelta."""
     INCL, atras, frente = 0.30, [], []
@@ -153,61 +128,103 @@ def esfera(cx: float, cy: float, R: float) -> tuple[str, str]:
     pts = "".join(f"{k / .24:.1f}%{{transform:translate({math.cos(k / 24 * math.tau) * R * 1.12:.1f}px,{math.sin(k / 24 * math.tau) * R * 1.12 * INCL:.1f}px)}}" for k in range(25))
     est = ("@keyframes an{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}.an{animation:an 3.2s ease-in-out infinite}"
            f"@keyframes or{{{pts}}}.or{{transform:translate({R * .8:.1f}px,{R * .24:.1f}px);animation:or 8s linear infinite}}")
-    return f'<g fill="none" stroke="#c9c9cf" stroke-width="1.8">{"".join(atras + frente)}</g><circle class="or" cx="{cx}" cy="{cy}" r="7" fill="#a78bfa"/>', est
+    return f'<g fill="none" stroke="{PLATA}" stroke-width="1.8">{"".join(atras + frente)}</g><circle class="or" cx="{cx}" cy="{cy}" r="7" fill="{MORADO}"/>', est
+
+
+Z_LOGO = "M15 15h24.5a5.5 5.5 0 0 1 4.4 8.8L27.5 41H44v8H15v-5.5L32.7 23H15z"  # la Z del logo (cuadro de 64)
+
+
+def encabezado() -> str:
+    """El logo de siempre a la izquierda y Alix a la derecha, con lo que estoy haciendo."""
+    T, x0, y0 = 104, 0, 30
+    k, r, tam, base = T / 64, T * 4.5 / 64, T * .62, y0 + T * .786
+    letras, cx = [], x0 + T * .74
+    for i, l in enumerate("eroFuann"):
+        letras.append(f'<g class="le" style="animation-delay:{1 + i * .055:.3f}s">{texto(l, cx, base, tam, BLANCO, "logo")}</g>')
+        cx += ancho(l, tam, "logo") - tam * .04
+    ini, fin = x0 + T * 51.5 / 64, cx + r + 4
+    bola, est = esfera(798, 152, 84)
+    est += ("@keyframes cae{0%{transform:translateY(-230px);opacity:0}45%{transform:none;opacity:1}62%{transform:translateY(-26px)}78%{transform:none}88%{transform:translateY(-7px)}100%{transform:none}}"
+            "@keyframes le{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}"
+            f"@keyframes pu{{from{{transform:translateX({ini - fin:.1f}px)}}to{{transform:none}}}}@keyframes en{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}"
+            ".cubo{animation:cae 1s cubic-bezier(.3,.7,.4,1) both}.le{animation:le .45s cubic-bezier(.2,.8,.2,1) both}.pu{animation:pu .55s cubic-bezier(.6,0,.2,1) 1s both}.en{animation:en .6s ease-out both}")
+    datos = "".join(f'<g class="en" style="animation-delay:{1.9 + i * .15:.2f}s">{texto(a, 936, 74 + i * 66, 16, GRIS, "mono")}{texto(b, 936, 100 + i * 66, 20.5, BLANCO, "media")}</g>'
+                    for i, (a, b) in enumerate([("ahora", "abierto a oportunidades"), ("construyo", "Brío, app de salud"), ("aprendo", "SQL Server, Python, n8n")]))
+    return svg(1200, 306, f'<g class="cubo"><rect x="{x0}" y="{y0}" width="{T}" height="{T}" rx="{15 * k:.1f}" fill="#0b0a10"/>'
+               f'<path transform="translate({x0} {y0}) scale({k:.4f})" d="{Z_LOGO}" fill="#f1eff8"/></g>' + "".join(letras)
+               # lo que cae sobre el cuadro va siempre claro, para que se lea también en modo claro
+               + f'<clipPath id="q"><rect x="{x0}" y="{y0}" width="{T}" height="{T}" rx="{15 * k:.1f}"/></clipPath><g clip-path="url(#q)">{letras[0].replace(BLANCO, "#f1eff8")}</g>'
+               + f'<circle class="pu" cx="{fin:.1f}" cy="{y0 + T * 45 / 64:.1f}" r="{r:.1f}" fill="{MORADO}"/>'
+               + f'<g class="en" style="animation-delay:1.5s">{texto("Jose Juan Juarez Martinez", 0, 204, 32, BLANCO, "media")}</g>'
+               + f'<g class="en" style="animation-delay:1.65s">{texto("Escucho el problema, lo construyo con IA", 0, 246, 23, GRIS)}{texto("y lo llevo a producción.", 0, 277, 23, GRIS)}</g>'
+               + f'<path d="M664 34 V276" stroke="{LINEA}" stroke-width="1.5"/>' + bola + texto("Alix, mi asistente", 798 - ancho("Alix, mi asistente", 17) / 2, 276, 17, GRIS) + datos, est, "ZeroFuann")
+
+
+def titulo(t: str) -> str:
+    fin = ancho(t, 32, "pesada") + 26
+    return svg(1200, 76, texto(t, 0, 50, 32, BLANCO, "pesada") + raya(39, fin, 1180) + f'<circle cx="1193" cy="39" r="6" fill="{MORADO}"/>', titulo=t)
+
+
+def enlace(i: int, clave: str, t: str, nota: str) -> str:
+    """Medio renglón: ícono, nombre y a qué te lleva."""
+    return en_fila(i, 2, 96, 576, raya(95, 0, 576) + icono(clave, 2, 27, 42) + texto(t, 66, 45, 25, BLANCO, "media") + texto(nota, 66, 73, 19, GRIS) + flecha(548, 57, 18), t)
+
+
+def titulo_medio(i: int, t: str) -> str:
+    return en_fila(i, 2, 84, 576, texto(t, 0, 52, 32, BLANCO, "pesada") + raya(83, 0, 576), t)
 
 
 def sobre_mi() -> str:
-    """Alix contesta quién soy. Es el único panel con fondo, igual en los dos modos."""
-    platica = [("¿Quién es ZeroFuann?", "Jose Juan, desarrollador full stack de Veracruz. Estudia Ingeniería en TICs y terminó su residencia en Synesia Labs."),
-               ("¿Qué hace?", "Aplicaciones web completas. Desde 2024 ha hecho sitios para 5 negocios, de la primera reunión a publicarlos."),
-               ("¿Cómo trabaja?", "Primero entiende el problema y luego programa. Usa Claude Code para ir más rápido, pero él decide y revisa todo."),
-               ("¿Y ahora?", "Está abierto a oportunidades. Construye Brío y aprende SQL Server, Python y n8n."),
-               ("¿Algo más?", "Le gustan el gym, las finanzas personales y aprender algo nuevo cada semana.")]
-    y, out = 78.0, []
-    for i, (q, r) in enumerate(platica):
-        s, fin = parrafo(r, 400, y + 36, 740, 25, "#f4f4f6", 1.36, "media")
-        out.append(f'<g class="di" style="animation-delay:{.3 + i * .5:.1f}s">{texto(q, 400, y, 19, "#8e8e94")}{s}</g>')
-        y = fin + 26
-    H = round(y - 14)
-    bola, est = esfera(200, H / 2 - 30, 96)
-    est += "@keyframes di{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.di{animation:di .7s ease-out both}"
-    n1, n2 = "Alix", "mi asistente de voz"
-    return svg(1200, H, f'<rect width="1200" height="{H}" rx="12" fill="#0a0a0c"/>' + bola + texto(n1, 200 - ancho(n1, 24, "media") / 2, H / 2 + 122, 24, "#f4f4f6", "media")
-               + texto(n2, 200 - ancho(n2, 18) / 2, H / 2 + 150, 18, "#8e8e94") + "".join(out), est, "Sobre mí")
+    """Un solo texto grande: lo importante en blanco y lo demás en gris. Los * marcan lo importante."""
+    t = ("Soy *desarrollador *full *stack en Veracruz. Estudio Ingeniería en TICs y terminé mi residencia en *Synesia *Labs. Desde 2024 hago *sitios *para *negocios *reales: "
+         "me siento con el cliente, entiendo cómo trabaja y entrego *algo *que *su *gente *usa. Uso Claude Code todos los días para ir más rápido, pero *las *decisiones *las *tomo *yo. "
+         "Fuera del código me gustan el gym, las finanzas personales y aprender algo nuevo cada semana.")
+    tam, x, y, out = 33, 0.0, 46.0, []
+    for p in t.split():
+        fuerte, p = p.startswith("*"), p.lstrip("*")
+        w = ancho(p, tam, "media")
+        if x + w > 1190:
+            x, y = 0.0, y + tam * 1.42
+        out.append(texto(p, x, y, tam, BLANCO if fuerte else GRIS, "media"))
+        x += w + ancho(" ", tam, "media") * 1.15
+    return svg(1200, round(y + 26), "".join(out), titulo="Sobre mí")
 
 
-def proyecto(p: dict) -> str:
-    """Texto a la izquierda y captura a la derecha, separados por una raya."""
-    t, y = parrafo(p["desc"], 0, 176, 510, 23)
-    ic = "".join(icono(n, j * 50, 262, 31) for j, n in enumerate(p["tec"]))
-    return svg(1200, 348, raya(1) + texto(p["tipo"], 0, 62, 18, GRIS, "mono") + texto(p["nombre"], 0, 122, 48, BLANCO, "pesada") + t + ic
-               + flecha(500, 288) + captura(p["img"], 590, 28, 609, 292), titulo=p["nombre"])
+def proyecto(p: dict, al_reves: bool) -> str:
+    """Texto y captura; se intercalan de lado."""
+    x, xi = (690, 1) if al_reves else (0, 590)
+    t, _ = parrafo(p["desc"], x, 184, 500, 23)
+    ic = "".join(icono(n, x + j * 50, 272, 31) for j, n in enumerate(p["tec"]))
+    return svg(1200, 364, texto(p["tipo"], x, 70, 18, GRIS, "mono") + texto(p["nombre"], x, 130, 48, BLANCO, "pesada") + t + ic
+               + flecha(x + 482, 298) + captura(p["img"], xi, 22, 609, 312), titulo=p["nombre"])
 
 
 def stack() -> str:
-    """Todo en una cuadrícula; el punto morado marca lo que estoy aprendiendo."""
-    cosas = [("react", "React"), ("typescript", "TypeScript"), ("tailwindcss", "Tailwind"), ("supabase", "Supabase"), ("vercel", "Vercel"), ("claude", "Claude Code"),
-             ("vuedotjs", "Vue"), ("vite", "Vite"), ("nodedotjs", "Node.js"), ("postgresql", "PostgreSQL"), ("laravel", "Laravel"), ("github", "GitHub"),
-             ("python", "Python"), ("pandas", "pandas"), ("sqlserver", "SQL Server"), ("n8n", "n8n")]
-    out = []
-    for i, (n, nombre) in enumerate(cosas):
-        cx, y = 62 + i % 8 * 153.7, 16 + i // 8 * 152
-        out.append(icono(n, cx - 28, y, 56) + texto(nombre, cx - ancho(nombre, 19) / 2, y + 92, 19, GRIS))
-        if i >= 12:
-            out.append(f'<circle cx="{cx + 40:.1f}" cy="{y + 4}" r="5.5" fill="{MORADO}"/>')
-    t = "lo que estoy aprendiendo"
-    out.append(f'<circle cx="{1200 - ancho(t, 18) - 16:.1f}" cy="316" r="5.5" fill="{MORADO}"/>' + texto(t, 1200 - ancho(t, 18), 322, 18, GRIS))
-    return svg(1200, 336, "".join(out), titulo="Stack")
+    """Tres órbitas: al centro lo de diario, afuera lo que estoy aprendiendo."""
+    cx, cy, W, H = 600, 262, 1200, 540
+    orbitas = [("a diario", 240, 92, {140: ("react", "React"), 192: ("typescript", "TypeScript"), 243: ("tailwindcss", "Tailwind"), 297: ("supabase", "Supabase"), 348: ("vercel", "Vercel"), 40: ("claude", "Claude Code")}),
+               ("seguido", 415, 164, {145: ("vuedotjs", "Vue"), 196: ("vite", "Vite"), 242: ("nodedotjs", "Node.js"), 298: ("postgresql", "PostgreSQL"), 344: ("laravel", "Laravel"), 35: ("github", "GitHub")}),
+               ("aprendiendo", 556, 232, {158: ("python", "Python"), 214: ("pandas", "pandas"), 326: ("sqlserver", "SQL Server"), 22: ("n8n", "n8n")})]
+    lineas, huecos, out, est = [], [], [], ""
+    for i, (t, rx, ry, cosas) in enumerate(orbitas):
+        lineas.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{LINEA}" stroke-width="1.8"/>')
+        w = ancho(t, 18)
+        huecos.append(f'<rect x="{cx - w / 2 - 14:.1f}" y="{cy + ry - 14}" width="{w + 28:.1f}" height="28"/>')
+        out.append(texto(t, cx - w / 2, cy + ry + 6, 18, GRIS))
+        for g, (n, nombre) in cosas.items():
+            x, y = cx + rx * math.cos(math.radians(g)), cy + ry * math.sin(math.radians(g))
+            wn = ancho(nombre, 17.5)
+            huecos.append(f'<rect x="{x - max(wn, 48) / 2 - 9:.1f}" y="{y - 32:.1f}" width="{max(wn, 48) + 18:.1f}" height="74" rx="14"/>')
+            out.append(icono(n, x - 21, y - 26, 42) + texto(nombre, x - wn / 2, y + 36, 17.5, GRIS))
+        pts = "".join(f"{q / .36:.1f}%{{transform:translate({rx * math.cos(q / 36 * math.tau):.1f}px,{ry * math.sin(q / 36 * math.tau):.1f}px)}}" for q in range(37))
+        est += f"@keyframes o{i}{{{pts}}}.o{i}{{transform:translate({rx * math.cos(1.1):.1f}px,{ry * math.sin(1.1):.1f}px);animation:o{i} {16 + i * 9}s linear infinite}}"
+        lineas.append(f'<circle class="o{i}" cx="{cx}" cy="{cy}" r="{5 + i * .8}" fill="{MORADO}"/>')
+    return svg(W, H, f'<mask id="m"><rect width="{W}" height="{H}" fill="#fff"/><g fill="#000">{"".join(huecos)}</g></mask><g mask="url(#m)">{"".join(lineas)}</g>' + "".join(out), est, "Stack")
 
 
-def red(i: int, clave: str, t: str, nota: str) -> str:
-    """Ícono grande, la red y la cuenta."""
-    return en_fila(i, 3, 176, 384, icono(clave, 0, 14, 50) + texto(t, 0, 114, 27, BLANCO, "pesada") + texto(nota, 0, 146, 20, GRIS) + flecha(352, 44, 18), t)
-
-
-ACCESOS = [("portafolio", "Portafolio", "todo mi trabajo"), ("cv", "CV", "PDF, 1 página"), ("linkedin", "LinkedIn", "conectemos"), ("correo", "Correo", "escríbeme")]
-REDES = [("instagram", "Instagram", "@zerofuann.dev"), ("youtube", "YouTube", "@zerofuann-dev"), ("correo", "Correo", "josejuanjuarezmartinez28@gmail.com")]
-TITULOS = {"proyectos": "Proyectos", "stack": "Con qué trabajo", "redes": "Sígueme o escríbeme"}
+ENLACES = [("portafolio", "Portafolio", "zerofuann.vercel.app"), ("cv", "CV", "PDF, una página"), ("linkedin", "LinkedIn", "Jose Juan Juarez Martinez"),
+           ("instagram", "Instagram", "@zerofuann.dev"), ("correo", "Correo", "josejuanjuarezmartinez28@gmail.com"), ("youtube", "YouTube", "@zerofuann-dev")]
+TITULOS = {"sobre-mi": "Sobre mí", "proyectos": "Proyectos", "stack": "Con qué trabajo"}
 PROYECTOS = {
     "brio": {"nombre": "Brío", "tipo": "proyecto propio", "img": "brio-laptop", "tec": ["react", "typescript", "supabase"],
              "desc": "Comida, gym, hábitos y metas en una sola app. La hice para mí y la uso todos los días."},
@@ -221,9 +238,9 @@ PROYECTOS = {
 def main() -> None:
     piezas = {"encabezado": encabezado(), "sobre-mi": sobre_mi(), "stack": stack()}
     piezas |= {f"titulo-{k}": titulo(t) for k, t in TITULOS.items()}
-    piezas |= {f"red-{r[0]}": red(i, *r) for i, r in enumerate(REDES)}
-    piezas |= {f"acceso-{a[0]}": acceso(i, *a) for i, a in enumerate(ACCESOS)}
-    piezas |= {f"proyecto-{k}": proyecto(p) for k, p in PROYECTOS.items()}
+    piezas |= {f"titulo-{k}": titulo_medio(i, t) for i, (k, t) in enumerate((("contacto", "Contáctame"), ("redes", "Sígueme")))}
+    piezas |= {f"enlace-{e[0]}": enlace(i % 2, *e) for i, e in enumerate(ENLACES)}
+    piezas |= {f"proyecto-{k}": proyecto(p, i % 2 == 1) for i, (k, p) in enumerate(PROYECTOS.items())}
     ASSETS.mkdir(exist_ok=True)
     for nombre, oscuro in piezas.items():
         (ASSETS / f"{nombre}-dark.svg").write_text(oscuro)
