@@ -189,7 +189,7 @@ def sobre_mi() -> str:
 
 
 def recorrido() -> str:
-    c, est = camino([("2022", "Servicio social con bases de datos, y entro a Ingeniería en TICs"), ("2024", "Mi primer cliente, Grupo MANBAL, me busca"),
+    c, est = camino([("2022", "Servicio social y entro a Ingeniería en TICs"), ("2024", "Mi primer cliente, Grupo MANBAL, me busca"),
                      ("2025", "SystCo IA, mi tesis, y la certificación de Pega"), ("2026", "Residencia en Synesia Labs y lanzo Brío"), ("Hoy", "Abierto a oportunidades")], 146, tam=25, segundos=9)
     return svg(1200, 312, panel(1200, 312) + texto("Mi camino", M, 80, 34, BLANCO, "pesada") + c, est, "Mi camino")
 
