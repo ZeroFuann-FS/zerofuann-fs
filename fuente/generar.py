@@ -94,6 +94,9 @@ def captura(nombre: str, x: float, y: float, w: float, h: float) -> str:
 
 # Dibujos propios para lo que no tiene logo libre (cuadro de 24, solo línea)
 DIBUJOS = {
+    "estudio": "M2 9l10-5 10 5-10 5zM6 11.2V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8M22 9v6",
+    "clientes": "M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5h4v5",
+    "codigo": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
     "sqlserver": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
     "portafolio": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18",
     "cv": "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
@@ -143,13 +146,13 @@ def encabezado() -> str:
         letras.append(f'<g class="le" style="animation-delay:{1 + i * .055:.3f}s">{texto(l, cx, base, tam, BLANCO, "logo")}</g>')
         cx += ancho(l, tam, "logo") - tam * .04
     ini, fin = x0 + T * 51.5 / 64, cx + r + 4
-    bola, est = esfera(798, 152, 84)
+    bola, est = esfera(798, 155, 92)
     est += ("@keyframes cae{0%{transform:translateY(-230px);opacity:0}45%{transform:none;opacity:1}62%{transform:translateY(-26px)}78%{transform:none}88%{transform:translateY(-7px)}100%{transform:none}}"
             "@keyframes le{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}"
             f"@keyframes pu{{from{{transform:translateX({ini - fin:.1f}px)}}to{{transform:none}}}}@keyframes en{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}"
             ".cubo{animation:cae 1s cubic-bezier(.3,.7,.4,1) both}.le{animation:le .45s cubic-bezier(.2,.8,.2,1) both}.pu{animation:pu .55s cubic-bezier(.6,0,.2,1) 1s both}.en{animation:en .6s ease-out both}")
     datos = "".join(f'<g class="en" style="animation-delay:{1.9 + i * .15:.2f}s">{texto(a, 936, 74 + i * 66, 16, GRIS, "mono")}{texto(b, 936, 100 + i * 66, 20.5, BLANCO, "media")}</g>'
-                    for i, (a, b) in enumerate([("ahora", "abierto a oportunidades"), ("construyo", "Brío, app de salud"), ("aprendo", "SQL Server, Python, n8n")]))
+                    for i, (a, b) in enumerate([("ahora", "abierto a oportunidades"), ("desde", "Veracruz, México"), ("he hecho", "sitios para 5 negocios")]))
     return svg(1200, 306, f'<g class="cubo"><rect x="{x0}" y="{y0}" width="{T}" height="{T}" rx="{15 * k:.1f}" fill="#0b0a10"/>'
                f'<path transform="translate({x0} {y0}) scale({k:.4f})" d="{Z_LOGO}" fill="#f1eff8"/></g>' + "".join(letras)
                # lo que cae sobre el cuadro va siempre claro, para que se lea también en modo claro
@@ -157,7 +160,7 @@ def encabezado() -> str:
                + f'<circle class="pu" cx="{fin:.1f}" cy="{y0 + T * 45 / 64:.1f}" r="{r:.1f}" fill="{MORADO}"/>'
                + f'<g class="en" style="animation-delay:1.5s">{texto("Jose Juan Juarez Martinez", 0, 204, 32, BLANCO, "media")}</g>'
                + f'<g class="en" style="animation-delay:1.65s">{texto("Escucho el problema, lo construyo con IA", 0, 246, 23, GRIS)}{texto("y lo llevo a producción.", 0, 277, 23, GRIS)}</g>'
-               + f'<path d="M664 34 V276" stroke="{LINEA}" stroke-width="1.5"/>' + bola + texto("Alix, mi asistente", 798 - ancho("Alix, mi asistente", 17) / 2, 276, 17, GRIS) + datos, est, "ZeroFuann")
+               + f'<path d="M664 34 V276" stroke="{LINEA}" stroke-width="1.5"/>' + bola + datos, est, "ZeroFuann")
 
 
 def titulo(t: str) -> str:
@@ -174,20 +177,32 @@ def titulo_medio(i: int, t: str) -> str:
     return en_fila(i, 2, 84, 576, texto(t, 0, 52, 32, BLANCO, "pesada") + raya(83, 0, 576), t)
 
 
-def sobre_mi() -> str:
-    """Un solo texto grande: lo importante en blanco y lo demás en gris. Los * marcan lo importante."""
-    t = ("Soy *desarrollador *full *stack en Veracruz. Estudio Ingeniería en TICs y terminé mi residencia en *Synesia *Labs. Desde 2024 hago *sitios *para *negocios *reales: "
-         "me siento con el cliente, entiendo cómo trabaja y entrego *algo *que *su *gente *usa. Uso Claude Code todos los días para ir más rápido, pero *las *decisiones *las *tomo *yo. "
-         "Fuera del código me gustan el gym, las finanzas personales y aprender algo nuevo cada semana.")
-    tam, x, y, out = 33, 0.0, 46.0, []
+def mezcla(t: str, x0: float, y: float, w: float, tam: float) -> tuple[str, float]:
+    """Párrafo en gris con lo importante en blanco: las palabras que empiezan con *."""
+    x, out = x0, []
     for p in t.split():
         fuerte, p = p.startswith("*"), p.lstrip("*")
-        w = ancho(p, tam, "media")
-        if x + w > 1190:
-            x, y = 0.0, y + tam * 1.42
-        out.append(texto(p, x, y, tam, BLANCO if fuerte else GRIS, "media"))
-        x += w + ancho(" ", tam, "media") * 1.15
-    return svg(1200, round(y + 26), "".join(out), titulo="Sobre mí")
+        peso = "media" if fuerte else "normal"
+        a = ancho(p, tam, peso)
+        if x + a > x0 + w:
+            x, y = x0, y + tam * 1.5
+        out.append(texto(p, x, y, tam, BLANCO if fuerte else GRIS, peso))
+        x += a + tam * .27
+    return "".join(out), y
+
+
+def sobre_mi() -> str:
+    """Tres columnas cortas con su ícono."""
+    cols = [("estudio", "Estudio *Ingeniería *en *TICs en el Tecnológico de Misantla y terminé mi *residencia *full *stack en Synesia Labs."),
+            ("clientes", "Desde 2024 hago sitios para *negocios *reales. Me siento con el cliente, entiendo cómo trabaja y entrego *algo *que *su *gente *usa."),
+            ("codigo", "Uso *Claude *Code todos los días para ir más rápido, pero *las *decisiones *las *tomo *yo. Fuera del código: gym y finanzas personales.")]
+    out, fin = [], 0
+    for i, (n, t) in enumerate(cols):
+        x = i * 420
+        s, y = mezcla(t, x, 88, 360, 23)
+        out.append(icono(n, x, 8, 38) + s)
+        fin = max(fin, y)
+    return svg(1200, round(fin + 24), "".join(out), titulo="Sobre mí")
 
 
 def proyecto(p: dict, al_reves: bool) -> str:
