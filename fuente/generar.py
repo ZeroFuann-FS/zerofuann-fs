@@ -2,10 +2,9 @@
 
 Uso:  python fuente/generar.py        (necesita fonttools y brotli: pip install fonttools brotli)
 
-Mismos colores y letra que Alix, mi asistente: negro, grises y el morado solo en los puntos.
-El texto se convierte en trazos (Inter Display, licencia OFL), así se ve igual en cualquier navegador.
+Mismos colores que Alix, mi asistente: negro, grises y el morado solo en los puntos.
+El texto se convierte en trazos (fuentes con licencia OFL), así se ve igual en cualquier navegador.
 """
-import base64
 import html
 import math
 import re
@@ -15,6 +14,7 @@ from pathlib import Path
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
 AQUI = Path(__file__).resolve().parent
 ASSETS = AQUI.parent / "assets"
@@ -22,19 +22,31 @@ NEGRO, LINEA, GRIS, CLARO, BLANCO, MORADO = "#0a0a0b", "#2b2b2e", "#8e8e93", "#b
 M = 44  # margen de los paneles
 
 
-# ---------- texto a trazos ----------
+# ---------- letra ----------
+# Cada opción dice qué archivo y qué ejes usa para lo pesado, lo medio y lo normal.
+LETRAS = {
+    "archivo": {"pesada": ("archivo", {"wght": 800, "wdth": 118}), "media": ("archivo", {"wght": 650, "wdth": 104}), "normal": ("archivo", {"wght": 400, "wdth": 100})},
+    "bricolage": {"pesada": ("bricolage", {"wght": 800, "opsz": 96, "wdth": 100}), "media": ("bricolage", {"wght": 600, "opsz": 24, "wdth": 100}),
+                  "normal": ("bricolage", {"wght": 400, "opsz": 14, "wdth": 100})},
+    "fraunces": {"pesada": ("fraunces-latin-opsz-italic", {"wght": 500, "opsz": 60}), "media": ("instrument-sans-latin-wght-normal", {"wght": 650}),
+                 "normal": ("instrument-sans-latin-wght-normal", {"wght": 400})},
+}
+LETRA = "archivo"
+
+
 @lru_cache(None)
 def fuente(peso: str):
-    t = TTFont(AQUI / "fuentes" / f"inter-display-{peso}.woff2")
+    archivo, ejes = LETRAS[LETRA][peso]
+    t = instancer.instantiateVariableFont(TTFont(AQUI / "fuentes" / f"{archivo}.woff2"), ejes)
     return t.getGlyphSet(), t.getBestCmap(), t["hmtx"], t["head"].unitsPerEm
 
 
-def ancho(s: str, tam: float, peso="regular") -> float:
+def ancho(s: str, tam: float, peso="normal") -> float:
     _, cm, hm, upm = fuente(peso)
     return sum(hm[cm[ord(c)]][0] for c in s) * tam / upm
 
 
-def texto(s: str, x: float, y: float, tam: float, color=BLANCO, peso="regular") -> str:
+def texto(s: str, x: float, y: float, tam: float, color=BLANCO, peso="normal") -> str:
     """Texto como <path>. y es la línea base."""
     gs, cm, hm, upm = fuente(peso)
     k, pen = tam / upm, SVGPathPen(gs, ntos=lambda n: f"{n:.1f}".rstrip("0").rstrip("."))
@@ -45,12 +57,12 @@ def texto(s: str, x: float, y: float, tam: float, color=BLANCO, peso="regular") 
     return f'<path fill="{color}" d="{pen.getCommands()}"/>'
 
 
-def parrafo(s: str, x: float, y: float, w: float, tam: float, color=GRIS, alto=1.42) -> tuple[str, float]:
+def parrafo(s: str, x: float, y: float, w: float, tam: float, color=GRIS, alto=1.42, peso="normal") -> tuple[str, float]:
     """Texto en varios renglones. Regresa los trazos y la y donde seguiría el próximo."""
     out, linea = [], ""
     for p in s.split() + [None]:
-        if p is None or (linea and ancho(f"{linea} {p}", tam) > w):
-            out.append(texto(linea, x, y, tam, color))
+        if p is None or (linea and ancho(f"{linea} {p}", tam, peso) > w):
+            out.append(texto(linea, x, y, tam, color, peso))
             y, linea = y + tam * alto, p or ""
         else:
             linea = f"{linea} {p}".strip()
@@ -79,13 +91,6 @@ def en_fila(i: int, n: int, h: float, w: float, cuerpo: str, titulo: str, estilo
 
 def ancho_en_fila(n: int, hueco=16) -> float:
     return (1200 - hueco * (n - 1)) / n
-
-
-def captura(nombre: str, x: float, y: float, w: float, h: float) -> str:
-    dato = base64.b64encode((AQUI / "capturas" / f"{nombre}.jpg").read_bytes()).decode()
-    return (f'<clipPath id="i"><rect x="{x}" y="{y}" width="{w:g}" height="{h:g}" rx="5"/></clipPath>'
-            f'<image href="data:image/jpeg;base64,{dato}" x="{x}" y="{y}" width="{w:g}" height="{h:g}" preserveAspectRatio="xMidYMin slice" clip-path="url(#i)"/>'
-            f'<rect x="{x}" y="{y}" width="{w:g}" height="{h:g}" rx="5" fill="none" stroke="{LINEA}" stroke-width="1.5"/>')
 
 
 # Dibujos propios para lo que no tiene logo libre (cuadro de 24, solo línea)
@@ -119,7 +124,7 @@ def camino(pasos: list, y: float, x=M, w=1200 - 2 * M, tam=20, segundos=7) -> tu
     out = [f'<path d="M{x + 6} {y} H{fin:.1f}" stroke="{LINEA}" stroke-width="2"/>']
     for i, (t, sub) in enumerate(pasos):
         px = x + 6 + sep * i
-        out.append(f'<circle cx="{px:.1f}" cy="{y}" r="5.5" fill="{NEGRO}" stroke="{GRIS}" stroke-width="2"/>' + texto(t, px - 6, y + 38, tam, BLANCO, "medium"))
+        out.append(f'<circle cx="{px:.1f}" cy="{y}" r="5.5" fill="{NEGRO}" stroke="{GRIS}" stroke-width="2"/>' + texto(t, px - 6, y + 38, tam, BLANCO, "media"))
         if sub:
             out.append(parrafo(sub, px - 6, y + 38 + tam * 1.35, sep - 26, tam * .84)[0])
     d = sep * (len(pasos) - 1)
@@ -150,67 +155,64 @@ def esfera(cx: float, cy: float, R: float) -> tuple[str, str]:
 
 # ---------- secciones ----------
 def encabezado() -> str:
-    bola, est = esfera(965, 210, 138)
-    w = ancho("ZeroFuann", 92, "light")
-    return svg(1200, 420, panel(1200, 420) + bola + texto("ZeroFuann", M, 162, 92, BLANCO, "light")
-               + f'<circle cx="{M + w + 13:.1f}" cy="155" r="8" fill="{MORADO}"/>'
-               + texto("Escucho el problema, lo construyo con IA", M + 3, 226, 29, BLANCO, "light")
-               + texto("y lo llevo a producción.", M + 3, 264, 29, CLARO, "light")
-               + texto("Jose Juan Juarez Martinez", M + 3, 342, 21, BLANCO, "medium")
-               + texto("Desarrollador full stack, abierto a oportunidades", M + 3, 371, 21, GRIS), est, "ZeroFuann")
-
-
-def titulo(t: str, color: str) -> str:
-    return svg(1200, 56, texto(t, 0, 40, 34, color, "medium"), titulo=t)
+    """El nombre a todo lo ancho, con la esfera asomándose atrás."""
+    W, H = 1200, 600
+    bola, est = esfera(880, 372, 262)
+    tam = 100 * (W - 2 * M - 34) / ancho("ZeroFuann", 100, "pesada")
+    w = ancho("ZeroFuann", tam, "pesada")
+    base = M + tam * .74
+    return svg(W, H, f'<clipPath id="p"><rect width="{W}" height="{H}" rx="8"/></clipPath>' + panel(W, H) + f'<g clip-path="url(#p)">{bola}</g>'
+               + texto("ZeroFuann", M - 4, base, tam, BLANCO, "pesada") + f'<circle cx="{M + w + 14:.1f}" cy="{base - 13:.1f}" r="13" fill="{MORADO}"/>'
+               + texto("Escucho el problema,", M, 382, 38, BLANCO, "media") + texto("lo construyo con IA", M, 430, 38, BLANCO, "media")
+               + texto("y lo llevo a producción.", M, 478, 38, GRIS, "media")
+               + texto("Jose Juan Juarez Martinez", M, 556, 22, BLANCO, "media")
+               + texto("Desarrollador full stack", M + ancho("Jose Juan Juarez Martinez", 22, "media") + 18, 556, 22, GRIS), est, "ZeroFuann")
 
 
 def acceso(i: int, clave: str, t: str, nota: str) -> str:
     w = ancho_en_fila(4)
-    return en_fila(i, 4, 104, w, panel(w, 104) + icono(clave, 24, 33, 38, CLARO) + texto(t, 80, 49, 23, BLANCO, "medium") + texto(nota, 80, 76, 17.5, GRIS), t)
+    return en_fila(i, 4, 104, w, panel(w, 104) + icono(clave, 24, 33, 38, CLARO) + texto(t, 80, 49, 23, BLANCO, "media") + texto(nota, 80, 76, 17.5, GRIS), t)
 
 
 def sobre_mi() -> str:
-    c, est = camino([("2022", "Entro a Ingeniería en TICs"), ("2024", "Me busca mi primer cliente, Grupo MANBAL"), ("2025", "Entrego su sitio, con cotizador en línea"),
-                     ("Ago a dic 2026", "Full stack en Synesia Labs, mi residencia"), ("Hoy", "Abierto a oportunidades")], 214)
-    datos = [("5", "negocios como clientes freelance"), ("De punta a punta", "diseño, código, datos y publicarlo"), ("Pega", "Business Architect certificado")]
-    pie = f'<path d="M{M} 344 H{1200 - M}" stroke="{LINEA}" stroke-width="1.5"/>'
-    for i, (a, b) in enumerate(datos):
-        x = M + i * 371
-        pie += texto(a, x, 400, 34, BLANCO, "light") + texto(b, x, 432, 19, GRIS)
-    intro, _ = parrafo("Me gusta tomar un problema real, entenderlo con quien lo vive y convertirlo en software que se usa todos los días.", M, 74, 1040, 29, BLANCO, 1.35)
-    return svg(1200, 470, panel(1200, 470) + intro + c + pie, est, "Sobre mí")
+    frase, _ = parrafo("Me gusta entender el problema antes de escribir una línea de código.", M, 100, 540, 52, BLANCO, 1.14, "pesada")
+    y, out = 74, []
+    for i, p in enumerate(["Soy desarrollador full stack y estudio Ingeniería en TICs en el Tecnológico de Misantla, Veracruz. Terminé mi residencia como full stack en Synesia Labs.",
+                           "Desde 2024 hago sitios para negocios reales. Me siento con el cliente, entiendo cómo trabaja y entrego algo que su gente usa. Es la parte que más disfruto.",
+                           "Uso Claude Code todos los días para avanzar más rápido, pero las decisiones y la revisión las hago yo.",
+                           "Fuera del código: gym, finanzas personales y aprender algo nuevo cada semana."]):
+        s, y = parrafo(p, 650, y, 506, 21.5, CLARO if i < 2 else GRIS)
+        out.append(s)
+        y += 17
+    H = round(y)
+    return svg(1200, H, panel(1200, H) + frase + "".join(out), titulo="Sobre mí")
 
 
-def como_trabajo() -> str:
-    pasos = [("Escucho", "a quien vive el problema"), ("Defino", "la arquitectura y las decisiones"), ("Construyo", "más rápido, con Claude Code"),
-             ("Reviso", "todo lo que se sube"), ("Publico", "y le doy mantenimiento")]
-    c, est = camino(pasos, 76, tam=24)
-    fin = M + 6 + 1112 / 5 * 4
-    vuelta = (f'<path d="M{fin:.1f} 196 V228 a14 14 0 0 1 -14 14 H{M + 20} a14 14 0 0 1 -14 -14 V202" fill="none" stroke="{LINEA}" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>'
-              f'<path d="M{M} 208 l6 -8 6 8" fill="none" stroke="{GRIS}" stroke-width="2" stroke-linecap="round"/>')
-    t = "y vuelvo a escuchar a quien lo usa"
-    w = ancho(t, 19)
-    mx = (M + fin) / 2
-    vuelta += f'<rect x="{mx - w / 2 - 16:.1f}" y="230" width="{w + 32:.1f}" height="26" fill="{NEGRO}"/>' + texto(t, mx - w / 2, 248, 19, CLARO)
-    return svg(1200, 284, panel(1200, 284) + c + vuelta, est, "Cómo trabajo")
+def recorrido() -> str:
+    c, est = camino([("2022", "Servicio social con bases de datos, y entro a Ingeniería en TICs"), ("2024", "Mi primer cliente, Grupo MANBAL, me busca"),
+                     ("2025", "SystCo IA, mi tesis, y la certificación de Pega"), ("2026", "Residencia en Synesia Labs y lanzo Brío"), ("Hoy", "Abierto a oportunidades")], 146, tam=25, segundos=9)
+    return svg(1200, 312, panel(1200, 312) + texto("Mi camino", M, 80, 34, BLANCO, "pesada") + c, est, "Mi camino")
 
 
-def proyecto(p: dict) -> str:
-    t, y = parrafo(p["desc"], M, 142, 486, 22)
-    c, est = camino(p["pasos"], 366, tam=20)
-    ic = "".join(icono(n, M + j * 46, 250, 28, CLARO) for j, n in enumerate(p["tec"]))
-    return svg(1200, 436, panel(1200, 436) + texto(p["nombre"], M, 96, 48, BLANCO, "light") + t + ic + captura(p["img"], 596, 40, 560, 268)
-               + c + flecha(1140, 402), est, p["nombre"])
+def lista(i: int, t: str, filas: list) -> str:
+    """Título y renglones: qué, dónde y cuándo."""
+    w = ancho_en_fila(2)
+    H = 116 + 78 * len(filas)
+    out = [panel(w, H), texto(t, 32, 74, 34, BLANCO, "pesada")]
+    for j, (a, b, c) in enumerate(filas):
+        y = 104 + j * 78
+        out.append(f'<path d="M32 {y} H{w - 32:g}" stroke="{LINEA}" stroke-width="1.5"/>' + texto(a, 32, y + 34, 22, BLANCO, "media")
+                   + texto(b, 32, y + 60, 18.5, GRIS) + texto(c, w - 32 - ancho(c, 18.5), y + 34, 18.5, GRIS))
+    return en_fila(i, 2, H, w, "".join(out), t)
 
 
-def cliente(i: int, n: int, p: tuple) -> str:
-    w = ancho_en_fila(n)
-    h = (w - 32) * .47
-    _, nombre, desc = p
-    k = 1 if n == 2 else .9
-    alto = h + 16 + 92
-    return en_fila(i, n, alto, w, panel(w, alto) + captura(p[0], 16, 16, w - 32, h) + texto(nombre, 20, h + 56, 25 * k, BLANCO, "medium")
-                   + texto(desc, 20, h + 84, 18.5 * k + .6, GRIS) + flecha(w - 36, h + 54), nombre)
+def caso() -> str:
+    """Un reporte real de una usuaria de Brío, de su mensaje a la solución publicada."""
+    pasos = [("Me escriben", "“Iba a registrar mi comida y no me dejó poner empanadas de queso”"), ("Encuentro por qué", "No estaban en la base, y el buscador era muy estricto"),
+             ("Lo arreglo", "28 alimentos más, y el buscador ya entiende “de” y “con”"), ("Lo publico", "El mismo día")]
+    c, est = camino(pasos, 178, tam=25, segundos=8)
+    sub = texto("Un caso real de Brío, mi app de salud", M, 112, 21, GRIS)
+    return svg(1200, 362, panel(1200, 362) + texto("Así trabajo", M, 80, 34, BLANCO, "pesada") + sub + c, est, "Así trabajo")
 
 
 def stack() -> str:
@@ -219,12 +221,13 @@ def stack() -> str:
              ("Lo que lo mueve", [("supabase", "Supabase"), ("nodedotjs", "Node.js"), ("laravel", "Laravel"), ("python", "Python *"), ("n8n", "n8n *")]),
              ("Los datos", [("postgresql", "PostgreSQL"), ("sqlserver", "SQL Server *"), ("pandas", "pandas *")]),
              ("Con qué lo hago", [("claude", "Claude Code"), ("github", "Git y GitHub"), ("vercel", "Vercel")])]
-    H, out = 122, []
-    alto = M + H * len(capas) + 40
-    out.append(f'<path d="M{M + 6} 92 V{92 + H * (len(capas) - 1)}" stroke="{LINEA}" stroke-width="2"/>')
+    H, y0 = 122, 172
+    out = [texto("Con qué trabajo", M, 80, 34, BLANCO, "pesada")]
+    alto = y0 + H * len(capas) - 40
+    out.append(f'<path d="M{M + 6} {y0} V{y0 + H * (len(capas) - 1)}" stroke="{LINEA}" stroke-width="2"/>')
     for i, (t, items) in enumerate(capas):
-        y = 92 + i * H
-        out.append(f'<circle cx="{M + 6}" cy="{y}" r="5.5" fill="{NEGRO}" stroke="{GRIS}" stroke-width="2"/>' + texto(t, M + 34, y + 7, 22, BLANCO, "medium"))
+        y = y0 + i * H
+        out.append(f'<circle cx="{M + 6}" cy="{y}" r="5.5" fill="{NEGRO}" stroke="{GRIS}" stroke-width="2"/>' + texto(t, M + 34, y + 7, 22, BLANCO, "media"))
         for j, (n, nombre) in enumerate(items):
             cx = 390 + j * 172
             aprende = nombre.endswith("*")
@@ -233,49 +236,31 @@ def stack() -> str:
             out.append(icono(n, cx - 21, y - 36, 42) + texto(nombre, cx - w / 2, y + 36, 18.5, GRIS))
             if aprende:
                 out.append(f'<circle cx="{cx + 30}" cy="{y - 34}" r="5" fill="{MORADO}"/>')
-    out.append(f'<circle class="ba" cx="{M + 6}" cy="92" r="6.5" fill="{MORADO}"/>')
-    ye = alto - 26
+    out.append(f'<circle class="ba" cx="{M + 6}" cy="{y0}" r="6.5" fill="{MORADO}"/>')
+    ye = 80
     w = ancho("aprendiendo", 18)
     out.append(f'<circle cx="{1156 - w - 14:.1f}" cy="{ye - 6}" r="5" fill="{MORADO}"/>' + texto("aprendiendo", 1156 - w, ye, 18, GRIS))
     est = f"@keyframes ba{{0%,6%{{transform:none}}86%,100%{{transform:translateY({H * 3}px)}}}}.ba{{animation:ba 7s cubic-bezier(.45,0,.55,1) infinite}}"
     return svg(1200, alto, panel(1200, alto) + "".join(out), est, "Stack")
 
 
-def recurso(i: int, ic: str, t: str, desc: str) -> str:
-    w = ancho_en_fila(4)
-    return en_fila(i, 4, 190, w, panel(w, 190) + icono(ic, 24, 28, 36, CLARO) + texto(t, 24, 110, 23, BLANCO, "medium")
-                   + parrafo(desc, 24, 141, w - 46, 18)[0] + flecha(w - 40, 44), t)
+def contacto() -> str:
+    """El único panel claro, para que no se pase de largo."""
+    return svg(1200, 230, f'<rect width="1200" height="230" rx="8" fill="{BLANCO}"/>' + texto("¿Tienes un problema que resolver?", M, 102, 46, NEGRO, "pesada")
+               + texto("josejuanjuarezmartinez28@gmail.com", M, 168, 28, "#55555c", "media")
+               + f'<circle cx="1122" cy="115" r="34" fill="{MORADO}"/><path d="M1110 127 l24 -24 M1116 103 h18 v18" fill="none" stroke="{NEGRO}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>', titulo="Escríbeme")
 
 
 ACCESOS = [("portafolio", "Portafolio", "todo mi trabajo"), ("cv", "CV", "PDF, 1 página"), ("linkedin", "LinkedIn", "conectemos"), ("correo", "Correo", "escríbeme")]
-PROYECTOS = {
-    "brio": {"nombre": "Brío", "img": "brio-laptop", "tec": ["react", "typescript", "supabase"],
-             "desc": "Comida, gym, hábitos y metas en una sola app. La hice para mí y la uso todos los días.",
-             "pasos": [("Registras", ""), ("Se guarda sin internet", ""), ("Se sincroniza", ""), ("Te avisa", "")]},
-    "conciliador": {"nombre": "Conciliador", "img": "conciliador", "tec": ["python", "pandas", "sqlserver", "n8n"],
-                    "desc": "Compara los papeles de una importación contra lo que llegó al almacén y avisa qué no cuadra.",
-                    "pasos": [("3 documentos", ""), ("4 reglas", ""), ("Diferencias", ""), ("Reporte en Excel", "")]},
-    "systco": {"nombre": "SystCo IA", "img": "systco", "tec": ["vuedotjs", "vite", "laravel"],
-               "desc": "Cobro automático para estacionamientos pequeños. Es mi proyecto de tesis, en equipo.",
-               "pasos": [("La cámara ve el auto", ""), ("Lee la placa", ""), ("Calcula el cobro", ""), ("Ticket con QR", "")]},
-    "nexus": {"nombre": "Nexus-TIC", "img": "nexus", "tec": ["react", "typescript"],
-              "desc": "Ayuda a estudiantes a encontrar empresa para su residencia, con chat y voz.",
-              "pasos": [("Respondes el chat", ""), ("Compara tu perfil", ""), ("Empresas para ti", "")]},
-}
-CLIENTES = [[("alitas", "Alitas Lita", "Pedidos por WhatsApp y panel de ventas"), ("lupac", "Lupac Industrial", "Catálogo de maquinaria")],
-            [("minea", "Minea Company", "Tienda de dulces artesanales"), ("fana", "FANA", "Ingeniería vial"), ("manbal", "Grupo MANBAL", "Topografía con cotizador")]]
-RECURSOS = [("react", "react", "Portafolio React", "Plantilla gratis, en dos idiomas"), ("html", "html5", "Portafolio HTML", "Plantilla gratis, sin frameworks"),
-            ("terminal", "terminal", "Mi terminal", "kitty y scripts en Python"), ("escritorio", "escritorio", "Mi escritorio", "Widgets y fondo para KDE Plasma")]
-TITULOS = {"sobre-mi": "Sobre mí", "proyectos": "Proyectos", "clientes": "Clientes", "trabajo": "Cómo trabajo", "stack": "Stack", "recursos": "Repos que puedes usar"}
+EXPERIENCIA = [("Desarrollador full stack", "Synesia Labs, residencia profesional", "ago a dic 2026"), ("Desarrollador web freelance", "5 negocios, de la primera reunión a publicarlo", "2024 a hoy"),
+               ("Bases de datos", "Jurisdicción Sanitaria IV, servicio social", "2022"), ("InnovaTecNM, etapa local", "Participación con SystCo IA", "2026")]
+CERTIFICADOS = [("Pega Business Architect", "Pegasystems", "2025"), ("Claude Code 101", "Anthropic", "2026"), ("Claude Platform 101", "Anthropic", "2026"), ("HCIA-IoT V3.0, curso", "Huawei", "2026")]
 
 
 def main() -> None:
-    piezas = {"encabezado": encabezado(), "sobre-mi": sobre_mi(), "trabajo": como_trabajo(), "stack": stack()}
-    piezas |= {f"titulo-{k}-{tema}": titulo(t, color) for k, t in TITULOS.items() for tema, color in (("dark", BLANCO), ("light", NEGRO))}
+    piezas = {"encabezado": encabezado(), "sobre-mi": sobre_mi(), "recorrido": recorrido(), "caso": caso(), "stack": stack(), "contacto": contacto(),
+              "experiencia": lista(0, "Experiencia", EXPERIENCIA), "certificados": lista(1, "Certificaciones", CERTIFICADOS)}
     piezas |= {f"acceso-{a[0]}": acceso(i, *a) for i, a in enumerate(ACCESOS)}
-    piezas |= {f"proyecto-{k}": proyecto(p) for k, p in PROYECTOS.items()}
-    piezas |= {f"cliente-{p[0]}": cliente(i, len(fila), p) for fila in CLIENTES for i, p in enumerate(fila)}
-    piezas |= {f"recurso-{r[0]}": recurso(i, *r[1:]) for i, r in enumerate(RECURSOS)}
     ASSETS.mkdir(exist_ok=True)
     for nombre, contenido in piezas.items():
         (ASSETS / f"{nombre}.svg").write_text(contenido)
